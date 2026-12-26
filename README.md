@@ -526,82 +526,46 @@ The application uses the same text-cleaning approach implemented during the rese
 
 
 
+## 10. Project Structure
+
 ```text
-
 Fake-News-Detection-BERT-CNN-BiLSTM/
-
-â”‚
-
-â”œâ”€â”€ app.py
-
-â”œâ”€â”€ requirements\_streamlit.txt
-
-â”œâ”€â”€ README.md
-
-â”œâ”€â”€ .gitignore
-
-â”‚
-
-â”œâ”€â”€ data/
-
-â”‚   â””â”€â”€ Dataset files (excluded from GitHub)
-
-â”‚
-
-â”œâ”€â”€ models/
-
-â”‚   â”œâ”€â”€ bert/
-
-â”‚   â”œâ”€â”€ bert\_cnn/
-
-â”‚   â””â”€â”€ bert\_cnn\_bilstm/
-
-â”‚
-
-â”œâ”€â”€ notebooks/
-
-â”‚   â”œâ”€â”€ 01\_data\_loading\_colab.ipynb
-
-â”‚   â”œâ”€â”€ 02\_exploratory\_data\_analysis\_colab.ipynb
-
-â”‚   â”œâ”€â”€ 03\_data\_preprocessing\_colab.ipynb
-
-â”‚   â”œâ”€â”€ 04\_bert\_baseline\_colab\_v2.ipynb
-
-â”‚   â”œâ”€â”€ 05\_bert\_cnn\_colab\_v2.ipynb
-
-â”‚   â”œâ”€â”€ 06\_bert\_cnn\_bilstm\_colab\_v2.ipynb
-
-â”‚   â””â”€â”€ 07\_final\_model\_evaluation\_colab\_v2.ipynb
-
-â”‚
-
-â”œâ”€â”€ outputs/
-
-â”‚   â”œâ”€â”€ figures/
-
-â”‚   â”‚   â”œâ”€â”€ eda/
-
-â”‚   â”‚   â”œâ”€â”€ training/
-
-â”‚   â”‚   â””â”€â”€ evaluation/
-
-â”‚   â”‚
-
-â”‚   â”œâ”€â”€ reports/
-
-â”‚   â””â”€â”€ tables/
-
-â”‚
-
-â””â”€â”€ src/
-
-&#x20;   â”œâ”€â”€ bert\_cnn\_model.py
-
-&#x20;   â”œâ”€â”€ bert\_cnn\_bilstm\_model.py
-
-&#x20;   â””â”€â”€ preprocessing.py
-
+|
+|-- app.py
+|-- requirements_streamlit.txt
+|-- README.md
+|-- .gitignore
+|
+|-- data/
+|   `-- Dataset files (excluded from GitHub)
+|
+|-- models/
+|   |-- bert/
+|   |-- bert_cnn/
+|   `-- bert_cnn_bilstm/
+|
+|-- notebooks/
+|   |-- 01_data_loading_colab.ipynb
+|   |-- 02_exploratory_data_analysis_colab.ipynb
+|   |-- 03_data_preprocessing_colab.ipynb
+|   |-- 04_bert_baseline_colab_v2.ipynb
+|   |-- 05_bert_cnn_colab_v2.ipynb
+|   |-- 06_bert_cnn_bilstm_colab_v2.ipynb
+|   `-- 07_final_model_evaluation_colab_v2.ipynb
+|
+|-- outputs/
+|   |-- figures/
+|   |   |-- eda/
+|   |   |-- training/
+|   |   `-- evaluation/
+|   |
+|   |-- reports/
+|   `-- tables/
+|
+`-- src/
+    |-- bert_cnn_model.py
+    |-- bert_cnn_bilstm_model.py
+    `-- preprocessing.py
 ```
 
 
@@ -672,53 +636,25 @@ pip install -r requirements\_streamlit.txt
 
 ### 11.4 Obtain the trained model weights
 
+The trained model checkpoint files are approximately 418 MB each and are excluded from this GitHub repository because of their large storage requirements.
 
-
-The large trained `.safetensors` checkpoint files are excluded from this GitHub repository because of their size.
-
-
-
-The application requires the corresponding trained checkpoints to be placed in these directories:
-
-
+The application requires the corresponding trained checkpoint files to be placed in the following directories:
 
 ```text
-
 models/
-
-â”œâ”€â”€ bert/
-
-â”‚   â””â”€â”€ model.safetensors
-
-â”‚
-
-â”œâ”€â”€ bert\_cnn/
-
-â”‚   â””â”€â”€ model.safetensors
-
-â”‚
-
-â””â”€â”€ bert\_cnn\_bilstm/
-
-&#x20;   â””â”€â”€ model.safetensors
-
+|-- bert/
+|   `-- model.safetensors
+|
+|-- bert_cnn/
+|   `-- model.safetensors
+|
+`-- bert_cnn_bilstm/
+    `-- model.safetensors
 ```
 
+Ensure that each checkpoint corresponds to its respective model architecture and configuration.
 
-
-The checkpoints must match the corresponding model architectures and configuration files. Without them, the application cannot perform trained-model inference.
-
-
-
-### 11.5 Run the Streamlit application
-
-
-
-After obtaining and placing the required model checkpoints, run:
-
-
-
-```bash
+**Note:** The application cannot perform trained-model inference until the required checkpoint files have been obtained and placed in the correct directories.
 
 streamlit run app.py
 
