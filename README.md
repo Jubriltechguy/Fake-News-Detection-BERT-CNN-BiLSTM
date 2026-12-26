@@ -1,20 +1,20 @@
-\# Fake News Detection Using a Hybrid BERT–CNN–BiLSTM Deep Learning Approach
+﻿# Fake News Detection Using a Hybrid BERT-CNN-BiLSTM Deep Learning Approach
 
 
 
-!\[Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 
-!\[PyTorch](https://img.shields.io/badge/Framework-PyTorch-red)
+![PyTorch](https://img.shields.io/badge/Framework-PyTorch-red)
 
-!\[Transformers](https://img.shields.io/badge/NLP-Hugging%20Face-yellow)
+![Transformers](https://img.shields.io/badge/NLP-Hugging%20Face-yellow)
 
-!\[Streamlit](https://img.shields.io/badge/Application-Streamlit-FF4B4B)
+![Streamlit](https://img.shields.io/badge/Application-Streamlit-FF4B4B)
 
-!\[Task](https://img.shields.io/badge/Task-Fake%20News%20Classification-green)
+![Task](https://img.shields.io/badge/Task-Fake%20News%20Classification-green)
 
 
 
-\## 1. Project Overview
+## 1. Project Overview
 
 
 
@@ -26,11 +26,11 @@ The study implements, evaluates and compares three transformer-based architectur
 
 
 
-1\. BERT (Bidirectional Encoder Representations from Transformers).
+1. BERT (Bidirectional Encoder Representations from Transformers).
 
-2\. BERT-CNN (BERT combined with a Convolutional Neural Network).
+2. BERT-CNN (BERT combined with a Convolutional Neural Network).
 
-3\. BERT-CNN-BiLSTM (BERT combined with CNN and Bidirectional Long Short-Term Memory).
+3. BERT-CNN-BiLSTM (BERT combined with CNN and Bidirectional Long Short-Term Memory).
 
 
 
@@ -46,7 +46,7 @@ The application uses locally stored trained checkpoints for inference. It does n
 
 
 
-\## 2. Research Objectives
+## 2. Research Objectives
 
 
 
@@ -68,7 +68,7 @@ The project addresses the following objectives:
 
 
 
-\## 3. Dataset Description
+## 3. Dataset Description
 
 
 
@@ -98,7 +98,7 @@ The original dataset contains 44,898 records distributed as follows:
 
 
 
-\### 3.1 Data preprocessing and cleaning
+### 3.1 Data preprocessing and cleaning
 
 
 
@@ -140,7 +140,7 @@ After preprocessing and duplicate handling, \*\*38,315 usable articles\*\* remai
 
 
 
-\### 3.2 Prepared dataset distribution
+### 3.2 Prepared dataset distribution
 
 
 
@@ -166,11 +166,11 @@ The final test set contains 3,829 articles and was used to evaluate the three tr
 
 
 
-\## 4. Proposed Model Architectures
+## 4. Proposed Model Architectures
 
 
 
-\### 4.1 BERT Baseline
+### 4.1 BERT Baseline
 
 
 
@@ -182,7 +182,7 @@ BERT processes the input news text and generates contextual representations that
 
 
 
-\### 4.2 BERT-CNN
+### 4.2 BERT-CNN
 
 
 
@@ -194,21 +194,21 @@ The architecture consists of:
 
 
 
-1\. BERT transformer backbone.
+1. BERT transformer backbone.
 
-2\. One-dimensional convolutional layer.
+2. One-dimensional convolutional layer.
 
-3\. 128 convolutional filters.
+3. 128 convolutional filters.
 
-4\. Kernel size of 3.
+4. Kernel size of 3.
 
-5\. ReLU activation.
+5. ReLU activation.
 
-6\. Masked max pooling.
+6. Masked max pooling.
 
-7\. Dropout of 0.3.
+7. Dropout of 0.3.
 
-8\. Final classification layer.
+8. Final classification layer.
 
 
 
@@ -216,7 +216,7 @@ The convolutional component is intended to capture local contextual patterns fro
 
 
 
-\### 4.3 BERT-CNN-BiLSTM
+### 4.3 BERT-CNN-BiLSTM
 
 
 
@@ -228,25 +228,25 @@ Its main components include:
 
 
 
-1\. BERT transformer backbone.
+1. BERT transformer backbone.
 
-2\. One-dimensional convolutional layer.
+2. One-dimensional convolutional layer.
 
-3\. 128 convolutional filters.
+3. 128 convolutional filters.
 
-4\. Kernel size of 3.
+4. Kernel size of 3.
 
-5\. ReLU activation.
+5. ReLU activation.
 
-6\. Bidirectional LSTM layer.
+6. Bidirectional LSTM layer.
 
-7\. 64 hidden units per direction.
+7. 64 hidden units per direction.
 
-8\. Masked max pooling.
+8. Masked max pooling.
 
-9\. Dropout of 0.3.
+9. Dropout of 0.3.
 
-10\. Final binary classification layer.
+10. Final binary classification layer.
 
 
 
@@ -254,7 +254,7 @@ The architecture combines contextual representations from BERT, local feature ex
 
 
 
-\## 5. Experimental Configuration
+## 5. Experimental Configuration
 
 
 
@@ -296,7 +296,7 @@ The models were evaluated using the same prepared test partition to support a di
 
 
 
-\## 6. Evaluation Metrics
+## 6. Evaluation Metrics
 
 
 
@@ -316,11 +316,11 @@ The following metrics were used:
 
 
 
-\## 7. Experimental Results
+## 7. Experimental Results
 
 
 
-\### 7.1 Overall test performance
+### 7.1 Overall test performance
 
 
 
@@ -340,7 +340,7 @@ The following results were obtained from the final test evaluation involving 3,8
 
 
 
-\### 7.2 Comparative analysis
+### 7.2 Comparative analysis
 
 
 
@@ -368,7 +368,7 @@ These findings demonstrate that adding architectural components does not necessa
 
 
 
-\### 7.3 Classification reports and confusion matrices
+### 7.3 Classification reports and confusion matrices
 
 
 
@@ -388,11 +388,11 @@ The corresponding confusion matrix visualisations are available in:
 
 
 
-\## 8. Visual Results
+## 8. Visual Results
 
 
 
-\### 8.1 Model performance comparison
+### 8.1 Model performance comparison
 
 
 
@@ -404,7 +404,7 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[Accuracy Comparison](outputs/figures/evaluation/07\_comparison\_accuracy.png)
+![Accuracy Comparison](outputs/figures/evaluation/07\_comparison\_accuracy.png)
 
 
 
@@ -412,7 +412,7 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[Precision Comparison](outputs/figures/evaluation/07\_comparison\_precision.png)
+![Precision Comparison](outputs/figures/evaluation/07\_comparison\_precision.png)
 
 
 
@@ -420,7 +420,7 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[Recall Comparison](outputs/figures/evaluation/07\_comparison\_recall.png)
+![Recall Comparison](outputs/figures/evaluation/07\_comparison\_recall.png)
 
 
 
@@ -428,11 +428,11 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[F1 Comparison](outputs/figures/evaluation/07\_comparison\_f1.png)
+![F1 Comparison](outputs/figures/evaluation/07\_comparison\_f1.png)
 
 
 
-\### 8.2 Confusion matrices
+### 8.2 Confusion matrices
 
 
 
@@ -440,7 +440,7 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[BERT Confusion Matrix](outputs/figures/evaluation/07\_bert\_test\_confusion\_matrix.png)
+![BERT Confusion Matrix](outputs/figures/evaluation/07\_bert\_test\_confusion\_matrix.png)
 
 
 
@@ -448,7 +448,7 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[BERT-CNN Confusion Matrix](outputs/figures/evaluation/07\_bert\_cnn\_test\_confusion\_matrix.png)
+![BERT-CNN Confusion Matrix](outputs/figures/evaluation/07\_bert\_cnn\_test\_confusion\_matrix.png)
 
 
 
@@ -456,11 +456,11 @@ The following figures illustrate the comparative performance of the evaluated mo
 
 
 
-!\[BERT-CNN-BiLSTM Confusion Matrix](outputs/figures/evaluation/07\_bert\_cnn\_bilstm\_test\_confusion\_matrix.png)
+![BERT-CNN-BiLSTM Confusion Matrix](outputs/figures/evaluation/07\_bert\_cnn\_bilstm\_test\_confusion\_matrix.png)
 
 
 
-\### 8.3 Training visualisations
+### 8.3 Training visualisations
 
 
 
@@ -478,7 +478,7 @@ These directories contain training curves, validation metrics, loss visualisatio
 
 
 
-\## 9. VeriNews: Interactive Fake News Detection Application
+## 9. VeriNews: Interactive Fake News Detection Application
 
 
 
@@ -490,7 +490,7 @@ The application allows users to enter a news headline and article body and obtai
 
 
 
-\### Application features
+### Application features
 
 
 
@@ -522,7 +522,7 @@ The application uses the same text-cleaning approach implemented during the rese
 
 
 
-\## 10. Project Structure
+## 10. Project Structure
 
 
 
@@ -530,87 +530,87 @@ The application uses the same text-cleaning approach implemented during the rese
 
 Fake-News-Detection-BERT-CNN-BiLSTM/
 
-│
+â”‚
 
-├── app.py
+â”œâ”€â”€ app.py
 
-├── requirements\_streamlit.txt
+â”œâ”€â”€ requirements\_streamlit.txt
 
-├── README.md
+â”œâ”€â”€ README.md
 
-├── .gitignore
+â”œâ”€â”€ .gitignore
 
-│
+â”‚
 
-├── data/
+â”œâ”€â”€ data/
 
-│   └── Dataset files (excluded from GitHub)
+â”‚   â””â”€â”€ Dataset files (excluded from GitHub)
 
-│
+â”‚
 
-├── models/
+â”œâ”€â”€ models/
 
-│   ├── bert/
+â”‚   â”œâ”€â”€ bert/
 
-│   ├── bert\_cnn/
+â”‚   â”œâ”€â”€ bert\_cnn/
 
-│   └── bert\_cnn\_bilstm/
+â”‚   â””â”€â”€ bert\_cnn\_bilstm/
 
-│
+â”‚
 
-├── notebooks/
+â”œâ”€â”€ notebooks/
 
-│   ├── 01\_data\_loading\_colab.ipynb
+â”‚   â”œâ”€â”€ 01\_data\_loading\_colab.ipynb
 
-│   ├── 02\_exploratory\_data\_analysis\_colab.ipynb
+â”‚   â”œâ”€â”€ 02\_exploratory\_data\_analysis\_colab.ipynb
 
-│   ├── 03\_data\_preprocessing\_colab.ipynb
+â”‚   â”œâ”€â”€ 03\_data\_preprocessing\_colab.ipynb
 
-│   ├── 04\_bert\_baseline\_colab\_v2.ipynb
+â”‚   â”œâ”€â”€ 04\_bert\_baseline\_colab\_v2.ipynb
 
-│   ├── 05\_bert\_cnn\_colab\_v2.ipynb
+â”‚   â”œâ”€â”€ 05\_bert\_cnn\_colab\_v2.ipynb
 
-│   ├── 06\_bert\_cnn\_bilstm\_colab\_v2.ipynb
+â”‚   â”œâ”€â”€ 06\_bert\_cnn\_bilstm\_colab\_v2.ipynb
 
-│   └── 07\_final\_model\_evaluation\_colab\_v2.ipynb
+â”‚   â””â”€â”€ 07\_final\_model\_evaluation\_colab\_v2.ipynb
 
-│
+â”‚
 
-├── outputs/
+â”œâ”€â”€ outputs/
 
-│   ├── figures/
+â”‚   â”œâ”€â”€ figures/
 
-│   │   ├── eda/
+â”‚   â”‚   â”œâ”€â”€ eda/
 
-│   │   ├── training/
+â”‚   â”‚   â”œâ”€â”€ training/
 
-│   │   └── evaluation/
+â”‚   â”‚   â””â”€â”€ evaluation/
 
-│   │
+â”‚   â”‚
 
-│   ├── reports/
+â”‚   â”œâ”€â”€ reports/
 
-│   └── tables/
+â”‚   â””â”€â”€ tables/
 
-│
+â”‚
 
-└── src/
+â””â”€â”€ src/
 
-&#x20;   ├── bert\_cnn\_model.py
+&#x20;   â”œâ”€â”€ bert\_cnn\_model.py
 
-&#x20;   ├── bert\_cnn\_bilstm\_model.py
+&#x20;   â”œâ”€â”€ bert\_cnn\_bilstm\_model.py
 
-&#x20;   └── preprocessing.py
+&#x20;   â””â”€â”€ preprocessing.py
 
 ```
 
 
 
-\## 11. Installation and Usage
+## 11. Installation and Usage
 
 
 
-\### 11.1 Clone the repository
+### 11.1 Clone the repository
 
 
 
@@ -634,7 +634,7 @@ cd Fake-News-Detection-BERT-CNN-BiLSTM
 
 
 
-\### 11.2 Create a virtual environment
+### 11.2 Create a virtual environment
 
 
 
@@ -658,7 +658,7 @@ Activate the environment on Windows:
 
 
 
-\### 11.3 Install dependencies
+### 11.3 Install dependencies
 
 
 
@@ -670,7 +670,7 @@ pip install -r requirements\_streamlit.txt
 
 
 
-\### 11.4 Obtain the trained model weights
+### 11.4 Obtain the trained model weights
 
 
 
@@ -686,21 +686,21 @@ The application requires the corresponding trained checkpoints to be placed in t
 
 models/
 
-├── bert/
+â”œâ”€â”€ bert/
 
-│   └── model.safetensors
+â”‚   â””â”€â”€ model.safetensors
 
-│
+â”‚
 
-├── bert\_cnn/
+â”œâ”€â”€ bert\_cnn/
 
-│   └── model.safetensors
+â”‚   â””â”€â”€ model.safetensors
 
-│
+â”‚
 
-└── bert\_cnn\_bilstm/
+â””â”€â”€ bert\_cnn\_bilstm/
 
-&#x20;   └── model.safetensors
+&#x20;   â””â”€â”€ model.safetensors
 
 ```
 
@@ -710,7 +710,7 @@ The checkpoints must match the corresponding model architectures and configurati
 
 
 
-\### 11.5 Run the Streamlit application
+### 11.5 Run the Streamlit application
 
 
 
@@ -730,7 +730,7 @@ The application will open in your browser.
 
 
 
-\## 12. Research Outputs and Reproducibility
+## 12. Research Outputs and Reproducibility
 
 
 
@@ -742,19 +742,19 @@ The notebooks cover:
 
 
 
-1\. Data loading.
+1. Data loading.
 
-2\. Exploratory data analysis.
+2. Exploratory data analysis.
 
-3\. Data preprocessing.
+3. Data preprocessing.
 
-4\. BERT baseline implementation.
+4. BERT baseline implementation.
 
-5\. BERT-CNN implementation.
+5. BERT-CNN implementation.
 
-6\. BERT-CNN-BiLSTM implementation.
+6. BERT-CNN-BiLSTM implementation.
 
-7\. Final model evaluation.
+7. Final model evaluation.
 
 
 
@@ -774,7 +774,7 @@ These materials support inspection of the experimental workflow and reported res
 
 
 
-\## 13. Limitations
+## 13. Limitations
 
 
 
@@ -798,7 +798,7 @@ Further research could investigate cross-dataset evaluation, temporal generalisa
 
 
 
-\## 14. Technologies Used
+## 14. Technologies Used
 
 
 
@@ -830,7 +830,7 @@ Further research could investigate cross-dataset evaluation, temporal generalisa
 
 
 
-\## 15. Author
+## 15. Author
 
 
 
@@ -842,15 +842,15 @@ Computer Science Researcher | Machine Learning and Deep Learning
 
 
 
-GitHub: \[@Jubriltechguy](https://github.com/Jubriltechguy)
+GitHub: [@Jubriltechguy](https://github.com/Jubriltechguy)
 
 
 
-GitHub Repository: \[Fake News Detection Using BERT-CNN-BiLSTM](https://github.com/Jubriltechguy/Fake-News-Detection-BERT-CNN-BiLSTM)
+GitHub Repository: [Fake News Detection Using BERT-CNN-BiLSTM](https://github.com/Jubriltechguy/Fake-News-Detection-BERT-CNN-BiLSTM)
 
 
 
-\## 16. Acknowledgement
+## 16. Acknowledgement
 
 
 
@@ -862,7 +862,7 @@ The project also builds on the pretrained BERT architecture and the open-source 
 
 
 
-\## 17. Disclaimer
+## 17. Disclaimer
 
 
 
@@ -879,4 +879,5 @@ Predictions generated by the system should not be treated as definitive evidence
 
 
 \*\*Developed by Alabi Ayodeji Jubril\*\*
+
 
