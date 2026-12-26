@@ -1,0 +1,9 @@
+subject,class_name,articles
+politicsNews,Real,11272
+worldnews,Real,10145
+News,Fake,9050
+politics,Fake,6841
+left-news,Fake,4459
+Government News,Fake,1570
+US_News,Fake,783
+Middle-east,Fake,778

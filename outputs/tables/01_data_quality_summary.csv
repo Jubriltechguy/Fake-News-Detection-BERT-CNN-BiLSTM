@@ -1,0 +1,7 @@
+check,count
+total_articles,44898
+blank_article_texts,631
+blank_titles,0
+repeated_nonblank_article_texts,5629
+repeated_nonblank_titles,6171
+texts_with_conflicting_labels,0

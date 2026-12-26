@@ -1,0 +1,44 @@
+{
+  "experiment": "BERT-CNN",
+  "dataset": "ISOT",
+  "train_count": 30658,
+  "validation_count": 3828,
+  "test_evaluated": false,
+  "seed": 42,
+  "model_name": "bert-base-uncased",
+  "max_length": 256,
+  "batch_size": 8,
+  "gradient_accumulation_steps": 2,
+  "effective_batch_size": 16,
+  "max_epochs": 3,
+  "epochs_run": 3,
+  "best_epoch": 3,
+  "early_stopping_patience": 2,
+  "learning_rate": 2e-05,
+  "weight_decay": 0.01,
+  "architecture": {
+    "model_type": "BERT-CNN",
+    "backbone": "bert-base-uncased",
+    "cnn_filters": 128,
+    "cnn_kernel_size": 3,
+    "dropout": 0.3,
+    "max_length": 256,
+    "label_mapping": {
+      "0": "Real",
+      "1": "Fake"
+    }
+  },
+  "best_validation_metrics": {
+    "accuracy": 0.9986938349007315,
+    "precision": 0.9994216310005783,
+    "recall": 0.9976905311778291,
+    "f1": 0.9985553308292401,
+    "macro_f1": 0.998681717858005,
+    "loss": 0.009781271437243359
+  },
+  "gpu": "Tesla T4",
+  "pytorch": "2.11.0+cu130",
+  "transformers": "5.18.0",
+  "train_sha256": "298acf9aa730ed3b822dbeafdd74d22de9c6d6cac7953684f3a6259a52c27e9a",
+  "validation_sha256": "4831e0b7e7d02065f236050d772ce8f3c491af9048b3b50f8f479d0d8911f258"
+}

@@ -1,0 +1,16 @@
+{
+  "model_type": "BERT-CNN-BiLSTM",
+  "backbone": "bert-base-uncased",
+  "cnn_filters": 128,
+  "cnn_kernel_size": 3,
+  "bilstm_hidden_size_per_direction": 64,
+  "bilstm_layers": 1,
+  "bidirectional": true,
+  "pooling": "masked max pooling",
+  "dropout": 0.3,
+  "max_length": 256,
+  "label_mapping": {
+    "0": "Real",
+    "1": "Fake"
+  }
+}

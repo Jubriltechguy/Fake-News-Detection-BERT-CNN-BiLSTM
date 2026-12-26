@@ -1,0 +1,7 @@
+source,class,percentage
+Reuters,Real,0.0
+Reuters,Fake,0.0
+Associated Press,Real,0.42
+Associated Press,Fake,1.2
+News Agency,Real,4.62
+News Agency,Fake,0.3

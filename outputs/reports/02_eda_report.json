@@ -1,0 +1,76 @@
+{
+  "dataset": "ISOT Fake News Dataset",
+  "notebook": "02_exploratory_data_analysis_colab.ipynb",
+  "total_articles": 44898,
+  "class_distribution": [
+    {
+      "label": 0,
+      "class_name": "Real",
+      "articles": 21417,
+      "percentage": 47.7
+    },
+    {
+      "label": 1,
+      "class_name": "Fake",
+      "articles": 23481,
+      "percentage": 52.3
+    }
+  ],
+  "blank_texts": 631,
+  "repeated_nonblank_texts": 5629,
+  "source_cues": [
+    {
+      "source_term": "Reuters",
+      "class_name": "Real",
+      "articles_with_term": 21378,
+      "percentage": 99.82
+    },
+    {
+      "source_term": "Reuters",
+      "class_name": "Fake",
+      "articles_with_term": 308,
+      "percentage": 1.31
+    },
+    {
+      "source_term": "Associated Press",
+      "class_name": "Real",
+      "articles_with_term": 89,
+      "percentage": 0.42
+    },
+    {
+      "source_term": "Associated Press",
+      "class_name": "Fake",
+      "articles_with_term": 281,
+      "percentage": 1.2
+    },
+    {
+      "source_term": "News Agency",
+      "class_name": "Real",
+      "articles_with_term": 1014,
+      "percentage": 4.73
+    },
+    {
+      "source_term": "News Agency",
+      "class_name": "Fake",
+      "articles_with_term": 82,
+      "percentage": 0.35
+    },
+    {
+      "source_term": "BBC",
+      "class_name": "Real",
+      "articles_with_term": 143,
+      "percentage": 0.67
+    },
+    {
+      "source_term": "BBC",
+      "class_name": "Fake",
+      "articles_with_term": 173,
+      "percentage": 0.74
+    }
+  ],
+  "notes": [
+    "EDA only: no records changed, deleted, balanced, or split.",
+    "Source and subject fields may reveal class differences; avoid using them as model inputs.",
+    "Class balance will be rechecked after cleaning in Notebook 03."
+  ]
+}

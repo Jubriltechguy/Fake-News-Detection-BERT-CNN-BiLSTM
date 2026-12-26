@@ -1,0 +1,7 @@
+step,count
+Original records,44898
+Blank bodies removed,715
+Empty normalized bodies removed,0
+Conflicting label records removed,0
+Repeated bodies removed,5868
+Final usable records,38315

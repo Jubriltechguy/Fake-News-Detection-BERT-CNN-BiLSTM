@@ -1,0 +1,9 @@
+source_term,class_name,articles_with_term,percentage
+Reuters,Real,21378,99.82
+Reuters,Fake,308,1.31
+Associated Press,Real,89,0.42
+Associated Press,Fake,281,1.2
+News Agency,Real,1014,4.73
+News Agency,Fake,82,0.35
+BBC,Real,143,0.67
+BBC,Fake,173,0.74

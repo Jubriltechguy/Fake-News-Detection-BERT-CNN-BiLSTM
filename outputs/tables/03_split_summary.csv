@@ -1,0 +1,4 @@
+split,articles,real,fake,fake_pct,percent_of_cleaned
+train,30658,16740,13918,45.4,80.02
+validation,3828,2096,1732,45.25,9.99
+test,3829,2087,1742,45.49,9.99

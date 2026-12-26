@@ -1,0 +1,12 @@
+{
+  "model_type": "BERT-CNN",
+  "backbone": "bert-base-uncased",
+  "cnn_filters": 128,
+  "cnn_kernel_size": 3,
+  "dropout": 0.3,
+  "max_length": 256,
+  "label_mapping": {
+    "0": "Real",
+    "1": "Fake"
+  }
+}

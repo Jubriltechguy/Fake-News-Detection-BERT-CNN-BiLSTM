@@ -1,0 +1,3 @@
+class_name,text_words_count,text_words_mean,text_words_median,text_words_min,text_words_max,title_words_count,title_words_mean,title_words_median,title_words_min,title_words_max
+Fake,23481,436.34,375.0,0,8375,23481,15.54,15.0,1,45
+Real,21417,393.81,367.0,0,5292,21417,10.51,10.0,4,21

@@ -1,0 +1,54 @@
+{
+  "dataset": "ISOT",
+  "label_mapping": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "split_seed": 42,
+  "method": "StratifiedGroupKFold with grouped headlines; ~80/10/10",
+  "original_articles": 44898,
+  "cleaned_articles": 38315,
+  "blank_removed": 715,
+  "empty_normalized_removed": 0,
+  "conflicting_label_records_removed": 0,
+  "duplicate_bodies_removed": 5868,
+  "balancing_applied": false,
+  "input_features": "cleaned headline and body only; no date or subject",
+  "notes": [
+    "No manual stop-word removal, stemming, or punctuation stripping.",
+    "Obvious Reuters markers removed; other source/style cues may remain.",
+    "Group and normalized-body checks do not detect all near duplicates.",
+    "Use the untouched test set only for final evaluation after all models are selected."
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "articles": 30658,
+      "real": 16740,
+      "fake": 13918,
+      "fake_pct": 45.4,
+      "percent_of_cleaned": 80.02
+    },
+    {
+      "split": "validation",
+      "articles": 3828,
+      "real": 2096,
+      "fake": 1732,
+      "fake_pct": 45.25,
+      "percent_of_cleaned": 9.99
+    },
+    {
+      "split": "test",
+      "articles": 3829,
+      "real": 2087,
+      "fake": 1742,
+      "fake_pct": 45.49,
+      "percent_of_cleaned": 9.99
+    }
+  ],
+  "checksums_sha256": {
+    "train": "298acf9aa730ed3b822dbeafdd74d22de9c6d6cac7953684f3a6259a52c27e9a",
+    "validation": "4831e0b7e7d02065f236050d772ce8f3c491af9048b3b50f8f479d0d8911f258",
+    "test": "641d21c8925b4f3b050dd8dff19960fbf53c97539344a4aed35983fa66306531"
+  }
+}
