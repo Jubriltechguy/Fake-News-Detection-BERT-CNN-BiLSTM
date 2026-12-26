@@ -6,7 +6,7 @@
 
 !\[PyTorch](https://img.shields.io/badge/Framework-PyTorch-red)
 
-!\[Hugging Face](https://img.shields.io/badge/NLP-Hugging%20Face-yellow)
+!\[Transformers](https://img.shields.io/badge/NLP-Hugging%20Face-yellow)
 
 !\[Streamlit](https://img.shields.io/badge/Application-Streamlit-FF4B4B)
 
@@ -14,7 +14,27 @@
 
 
 
-A research-oriented deep learning project for binary news-text classification using the ISOT Fake News Dataset. The study implements and compares three BERT-based architectures: BERT, BERT-CNN, and a hybrid BERT-CNN-BiLSTM model.
+\## 1. Project Overview
+
+
+
+This project presents a research-oriented deep learning framework for binary fake news detection using the ISOT Fake News Dataset.
+
+
+
+The study implements, evaluates and compares three transformer-based architectures:
+
+
+
+1\. BERT (Bidirectional Encoder Representations from Transformers).
+
+2\. BERT-CNN (BERT combined with a Convolutional Neural Network).
+
+3\. BERT-CNN-BiLSTM (BERT combined with CNN and Bidirectional Long Short-Term Memory).
+
+
+
+The primary objective is to investigate how convolutional and recurrent neural network components can be integrated with BERT for news-text classification.
 
 
 
@@ -22,123 +42,7 @@ The project also includes \*\*VeriNews\*\*, an interactive Streamlit application
 
 
 
-> \*\*Research note:\*\* The reported performance is based on the prepared ISOT test partition. These results should not be interpreted as evidence of universal misinformation detection capability or independent factual verification.
-
-
-
-\---
-
-
-
-\## Table of Contents
-
-
-
-1\. Project Overview
-
-2\. Research Objectives
-
-3\. Dataset Description
-
-4\. Data Preprocessing
-
-5\. Feature Extraction and Engineering
-
-6\. Model Architectures
-
-7\. Model Training and Evaluation
-
-8\. Experimental Results
-
-9\. Comparative Model Performance
-
-10\. Prediction Workflow
-
-11\. VeriNews Application
-
-12\. Repository Structure
-
-13\. Technologies and Libraries
-
-14\. Installation and Setup
-
-15\. Running the Project
-
-16\. Research Contributions
-
-17\. Limitations and Future Improvements
-
-18\. Author
-
-19\. References and Dataset Citation
-
-
-
-\## 1. Project Overview
-
-
-
-The increasing availability of online news platforms has made the dissemination of misleading and fabricated information a significant concern.
-
-
-
-This project investigates the application of transformer-based language representations and deep learning architectures for automated classification of news articles into two categories:
-
-
-
-\- Real News
-
-\- Fake News
-
-
-
-Three architectures were implemented and evaluated:
-
-
-
-\*\*1. BERT Baseline\*\*
-
-
-
-A pretrained BERT model with a two-class sequence-classification head.
-
-
-
-\*\*2. BERT-CNN\*\*
-
-
-
-A hybrid architecture combining BERT contextual representations with a one-dimensional convolutional neural network for local feature extraction.
-
-
-
-\*\*3. BERT-CNN-BiLSTM\*\*
-
-
-
-The proposed hybrid architecture integrates BERT, CNN and bidirectional LSTM layers to capture contextual representations, local sequence patterns and bidirectional sequential information.
-
-
-
-The models were developed using PyTorch and Hugging Face Transformers.
-
-
-
-The project also provides an interactive Streamlit application called \*\*VeriNews\*\*, which enables users to submit news headlines and article text and obtain predictions from the trained models.
-
-
-
-\### Class Mapping
-
-
-
-| Label | Class |
-
-|---|---|
-
-| 0 | Real |
-
-| 1 | Fake |
+The application uses locally stored trained checkpoints for inference. It does not perform model retraining or simulate predictions.
 
 
 
@@ -146,25 +50,21 @@ The project also provides an interactive Streamlit application called \*\*VeriNe
 
 
 
-The main objectives are:
+The project addresses the following objectives:
 
 
 
-\- To investigate deep learning approaches for automated fake news classification.
+\- Develop a BERT-based baseline model for fake news classification.
 
-\- To prepare and analyse the ISOT Fake News Dataset.
+\- Design a hybrid BERT-CNN architecture for extracting local contextual and sequential text features.
 
-\- To establish a pretrained BERT classification baseline.
+\- Develop a hybrid BERT-CNN-BiLSTM architecture to combine convolutional and bidirectional sequential feature learning.
 
-\- To develop a BERT-CNN architecture for local feature extraction.
+\- Compare the performance of the three architectures using standard classification metrics.
 
-\- To implement a BERT-CNN-BiLSTM hybrid architecture.
+\- Examine the effectiveness of the models using confusion matrices, classification reports and prediction error analysis.
 
-\- To compare the predictive performance of the three architectures.
-
-\- To evaluate the models using classification metrics and confusion matrices.
-
-\- To develop an interactive application for demonstrating news-text classification.
+\- Develop an interactive application for demonstrating the trained classification models.
 
 
 
@@ -172,25 +72,17 @@ The main objectives are:
 
 
 
-\### ISOT Fake News Dataset
+The study uses the \*\*ISOT Fake News Dataset\*\*, consisting of two categories:
 
 
 
-The study uses the \*\*ISOT Fake News Dataset\*\*, which contains labelled real and fake news articles.
+\- Real news articles.
+
+\- Fake news articles.
 
 
 
-The dataset is commonly distributed through two CSV files:
-
-
-
-\- `Fake.csv`
-
-\- `True.csv`
-
-
-
-The original dataset used in this project contained 44,898 records.
+The original dataset contains 44,898 records distributed as follows:
 
 
 
@@ -206,11 +98,53 @@ The original dataset used in this project contained 44,898 records.
 
 
 
-After preprocessing and duplicate handling, 38,315 usable articles remained.
+\### 3.1 Data preprocessing and cleaning
 
 
 
-\### Prepared Dataset Distribution
+The original dataset was subjected to preprocessing and duplicate handling.
+
+
+
+The preprocessing procedure included:
+
+
+
+\- HTML entity decoding.
+
+\- Removal of HTML tags.
+
+\- URL removal.
+
+\- Reuters and AP dateline cleaning.
+
+\- Removal of invisible characters.
+
+\- Whitespace normalisation.
+
+\- Separate cleaning of news titles and article bodies.
+
+\- Combining titles and article bodies for model input.
+
+\- Removal of blank article bodies.
+
+\- Duplicate article-body removal.
+
+\- Handling of conflicting-label article groups.
+
+\- Grouping repeated headlines to reduce cross-split repetition.
+
+
+
+After preprocessing and duplicate handling, \*\*38,315 usable articles\*\* remained.
+
+
+
+\### 3.2 Prepared dataset distribution
+
+
+
+The dataset was divided into training, validation and testing partitions.
 
 
 
@@ -228,133 +162,103 @@ After preprocessing and duplicate handling, 38,315 usable articles remained.
 
 
 
-The dataset partitions were exported separately to support model development and evaluation.
+The final test set contains 3,829 articles and was used to evaluate the three trained architectures.
 
 
 
-\*\*Dataset source:\*\* \[ISOT Fake and Real News Dataset – Kaggle](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset)
+\## 4. Proposed Model Architectures
 
 
 
-The dataset-provided labels were used for supervised classification. They should not be interpreted as independent fact-checking verdicts.
+\### 4.1 BERT Baseline
 
 
 
-\## 4. Data Preprocessing
+The baseline architecture uses the pretrained `bert-base-uncased` transformer model.
 
 
 
-Data preprocessing was implemented to improve text consistency and prepare the dataset for transformer-based classification.
+BERT processes the input news text and generates contextual representations that are used for binary classification.
 
 
 
-The implemented operations included:
+\### 4.2 BERT-CNN
 
 
 
-1\. Loading and inspecting the real and fake news records.
+The BERT-CNN architecture integrates convolutional neural network operations with BERT.
 
-2\. Decoding HTML entities.
 
-3\. Removing HTML tags.
 
-4\. Removing URLs.
+The architecture consists of:
 
-5\. Removing selected Reuters/AP dateline patterns and Reuters occurrences.
 
-6\. Removing selected invisible characters.
 
-7\. Normalising repeated whitespace.
+1\. BERT transformer backbone.
 
-8\. Cleaning headlines and article bodies separately.
+2\. One-dimensional convolutional layer.
 
-9\. Combining headlines and article bodies into a unified model input.
+3\. 128 convolutional filters.
 
-10\. Removing records with blank article bodies or empty normalised text.
+4\. Kernel size of 3.
 
-11\. Identifying and removing duplicate article bodies.
+5\. ReLU activation.
 
-12\. Removing records associated with conflicting-label body groups.
+6\. Masked max pooling.
 
-13\. Grouping repeated headlines to reduce the possibility of repeated headline groups appearing across different partitions.
+7\. Dropout of 0.3.
 
-14\. Exporting cleaned data and training, validation and test partitions.
+8\. Final classification layer.
 
 
 
-The recorded preprocessing output reported:
+The convolutional component is intended to capture local contextual patterns from BERT's token representations.
 
 
 
-| Preprocessing measure | Count |
+\### 4.3 BERT-CNN-BiLSTM
 
-|---|---:|
 
-| Original records | 44,898 |
 
-| Blank article bodies removed | 715 |
+The proposed hybrid architecture combines BERT, CNN and BiLSTM components.
 
-| Duplicate bodies removed | 5,868 |
 
-| Remaining usable articles | 38,315 |
 
+Its main components include:
 
 
-\## 5. Feature Extraction and Engineering
 
+1\. BERT transformer backbone.
 
+2\. One-dimensional convolutional layer.
 
-The project uses the tokenizer associated with the pretrained BERT model rather than conventional TF-IDF or manually constructed bag-of-words features.
+3\. 128 convolutional filters.
 
+4\. Kernel size of 3.
 
+5\. ReLU activation.
 
-| Component | Configuration |
+6\. Bidirectional LSTM layer.
 
-|---|---|
+7\. 64 hidden units per direction.
 
-| Tokenizer | BERT WordPiece tokenizer |
+8\. Masked max pooling.
 
-| Pretrained model | `bert-base-uncased` |
+9\. Dropout of 0.3.
 
-| Input | Cleaned headline and article body |
+10\. Final binary classification layer.
 
-| Maximum sequence length | 256 tokens |
 
-| Truncation | Enabled |
 
-| Padding | Dynamic batch padding |
+The architecture combines contextual representations from BERT, local feature extraction through CNN and bidirectional sequential feature learning through BiLSTM.
 
-| Attention mask | Enabled |
 
-| Contextual representation | BERT hidden states |
 
+\## 5. Experimental Configuration
 
 
-The tokenised input is converted into input IDs and attention masks before being passed to the selected model.
 
-
-
-For the hybrid architectures, BERT contextual token representations are subsequently processed by convolutional and recurrent layers.
-
-
-
-\## 6. Model Architectures
-
-
-
-\### 6.1 BERT Baseline
-
-
-
-The baseline model uses the pretrained `bert-base-uncased` architecture with a two-class sequence-classification head.
-
-
-
-\*\*Architecture:\*\*
-
-
-
-`Input Text → BERT → Classification Head → Real/Fake Prediction`
+The following configurations were used in the final evaluation:
 
 
 
@@ -362,235 +266,65 @@ The baseline model uses the pretrained `bert-base-uncased` architecture with a t
 
 |---|---|
 
-| Backbone | `bert-base-uncased` |
+| Dataset | ISOT Fake News Dataset |
+
+| Pretrained backbone | bert-base-uncased |
 
 | Maximum sequence length | 256 |
 
-| Output classes | 2 |
+| Training batch size | 8 |
 
-| Per-device batch size | 8 |
+| Random seed | 42 |
 
-| Gradient accumulation | 2 steps |
+| Deep learning framework | PyTorch |
 
-| Effective batch size | 16 |
+| Transformer library | Hugging Face Transformers |
 
-| Maximum epochs | 3 |
+| Classification task | Binary classification |
 
-| Optimizer | AdamW |
+| Class 0 | Real |
 
-| Learning rate | 2e-5 |
+| Class 1 | Fake |
 
-| Weight decay | 0.01 |
+| Evaluation partition | Test set |
 
-| Learning-rate schedule | Linear with warm-up |
+| Test samples | 3,829 |
 
-| Early-stopping patience | 2 |
 
-| Mixed precision | Enabled |
 
+The models were evaluated using the same prepared test partition to support a direct performance comparison.
 
 
-\*\*Purpose:\*\* Establish a pretrained transformer baseline for binary news classification.
 
+\## 6. Evaluation Metrics
 
 
-\### 6.2 BERT-CNN
 
+The following metrics were used:
 
 
-The BERT-CNN architecture combines contextual representations from BERT with convolutional feature extraction.
 
+\- \*\*Accuracy:\*\* Measures the proportion of correctly classified news articles.
 
+\- \*\*Precision:\*\* Measures the proportion of predicted positive cases that are correct.
 
-\*\*Architecture:\*\*
+\- \*\*Recall:\*\* Measures the proportion of actual positive cases correctly identified.
 
+\- \*\*F1-score:\*\* Represents the harmonic mean of precision and recall.
 
+\- \*\*Macro F1-score:\*\* Calculates the average F1-score across both classes without weighting by class frequency.
 
-`Input Text → BERT → Conv1D → ReLU → Masked Max Pooling → Classifier`
 
 
+\## 7. Experimental Results
 
-| Parameter | Configuration |
 
-|---|---|
 
-| BERT backbone | `bert-base-uncased` |
+\### 7.1 Overall test performance
 
-| CNN filters | 128 |
 
-| Kernel size | 3 |
 
-| Dropout | 0.3 |
-
-| Maximum sequence length | 256 |
-
-| Batch size | 8 |
-
-| Gradient accumulation | 2 steps |
-
-| Maximum epochs | 3 |
-
-| Optimizer | AdamW |
-
-| Learning rate | 2e-5 |
-
-| Weight decay | 0.01 |
-
-| Early-stopping patience | 2 |
-
-
-
-\*\*Purpose:\*\* Extend BERT contextual representations with convolutional processing to capture local sequence patterns.
-
-
-
-\### 6.3 BERT-CNN-BiLSTM (Proposed Hybrid)
-
-
-
-The proposed hybrid architecture integrates BERT, a one-dimensional CNN and a bidirectional LSTM.
-
-
-
-\*\*Architecture:\*\*
-
-
-
-`Input Text → BERT → Conv1D → ReLU → BiLSTM → Masked Max Pooling → Dropout → Linear Classifier`
-
-
-
-| Parameter | Configuration |
-
-|---|---|
-
-| BERT backbone | `bert-base-uncased` |
-
-| CNN filters | 128 |
-
-| CNN kernel size | 3 |
-
-| BiLSTM hidden size | 64 per direction |
-
-| BiLSTM layers | 1 |
-
-| Directionality | Bidirectional |
-
-| Pooling | Masked max pooling |
-
-| Dropout | 0.3 |
-
-| Maximum sequence length | 256 |
-
-| Batch size | 8 |
-
-| Gradient accumulation | 2 steps |
-
-| Effective batch size | 16 |
-
-| Maximum epochs | 3 |
-
-| Optimizer | AdamW |
-
-| Learning rate | 2e-5 |
-
-| Weight decay | 0.01 |
-
-| Learning-rate schedule | Linear with warm-up |
-
-| Early-stopping patience | 2 |
-
-
-
-The BiLSTM processes convolutional features in both forward and backward directions. Masked pooling excludes padded sequence positions when aggregating features.
-
-
-
-The final classifier produces two output logits corresponding to Real and Fake news.
-
-
-
-\## 7. Model Training and Evaluation
-
-
-
-The models were trained independently using the prepared training partition and monitored using the validation partition.
-
-
-
-The test partition was reserved for final evaluation.
-
-
-
-Common experimental settings included:
-
-
-
-\- Random seed: 42
-
-\- Maximum sequence length: 256
-
-\- Batch size: 8
-
-\- Gradient accumulation: 2 steps
-
-\- Effective batch size: 16
-
-\- Optimizer: AdamW
-
-\- Learning rate: 2e-5
-
-\- Weight decay: 0.01
-
-\- Maximum epochs: 3
-
-\- Linear learning-rate scheduling with warm-up
-
-\- Mixed-precision training
-
-
-
-Training was performed in a CUDA-enabled Google Colab environment.
-
-
-
-\### Evaluation Metrics
-
-
-
-The following measures were used:
-
-
-
-\- Accuracy
-
-\- Precision
-
-\- Recall
-
-\- F1-score
-
-\- Macro-average F1-score
-
-\- Weighted-average F1-score
-
-\- Confusion matrix
-
-
-
-These metrics provide information about overall classification performance and class-specific prediction behaviour.
-
-
-
-\## 8. Experimental Results
-
-
-
-\### 8.1 Final Test Performance
-
-
-
-The final evaluation was conducted using 3,829 test articles.
+The following results were obtained from the final test evaluation involving 3,829 news articles.
 
 
 
@@ -606,201 +340,195 @@ The final evaluation was conducted using 3,829 test articles.
 
 
 
-\### 8.2 BERT Classification Report
+\### 7.2 Comparative analysis
 
 
 
-| Class | Precision | Recall | F1-score | Support |
+The experimental results indicate that all three architectures achieved high classification performance on the prepared test dataset.
 
-|---|---:|---:|---:|---:|
 
-| Real | 99.81% | 99.95% | 99.88% | 2,087 |
 
-| Fake | 99.94% | 99.77% | 99.86% | 1,742 |
+Key observations include:
 
-| Macro Average | 99.88% | 99.86% | 99.87% | 3,829 |
 
-| Weighted Average | 99.87% | 99.87% | 99.87% | 3,829 |
 
+\- BERT and BERT-CNN achieved the highest test accuracy of approximately 99.87%.
 
+\- BERT-CNN achieved 100% precision for the Fake class.
 
-\### 8.3 BERT-CNN Classification Report
+\- The baseline BERT model achieved slightly higher recall than the hybrid BERT-CNN-BiLSTM model.
 
+\- The BERT-CNN-BiLSTM architecture achieved an accuracy of approximately 99.82%.
 
+\- The additional BiLSTM component did not improve the overall test performance over the BERT and BERT-CNN models in this experiment.
 
-| Class | Precision | Recall | F1-score | Support |
 
-|---|---:|---:|---:|---:|
 
-| Real | 99.76% | 100.00% | 99.88% | 2,087 |
+These findings demonstrate that adding architectural components does not necessarily guarantee improved classification performance.
 
-| Fake | 100.00% | 99.71% | 99.86% | 1,742 |
 
-| Macro Average | 99.88% | 99.86% | 99.87% | 3,829 |
 
-| Weighted Average | 99.87% | 99.87% | 99.87% | 3,829 |
+\### 7.3 Classification reports and confusion matrices
 
 
 
-\### 8.4 BERT-CNN-BiLSTM Classification Report
+Detailed classification reports, confusion matrices and test predictions for each architecture are available in:
 
 
 
-| Class | Precision | Recall | F1-score | Support |
+`outputs/tables/`
 
-|---|---:|---:|---:|---:|
 
-| Real | 99.71% | 99.95% | 99.83% | 2,087 |
 
-| Fake | 99.94% | 99.66% | 99.80% | 1,742 |
+The corresponding confusion matrix visualisations are available in:
 
-| Macro Average | 99.83% | 99.80% | 99.82% | 3,829 |
 
-| Weighted Average | 99.82% | 99.82% | 99.82% | 3,829 |
 
+`outputs/figures/evaluation/`
 
 
-\## 9. Comparative Model Performance
 
+\## 8. Visual Results
 
 
-The experimental results indicate that BERT and BERT-CNN achieved the highest recorded test accuracy of 99.87%.
 
+\### 8.1 Model performance comparison
 
 
-The BERT-CNN-BiLSTM model achieved 99.82%.
 
+The following figures illustrate the comparative performance of the evaluated models.
 
 
-These results demonstrate that introducing additional CNN and BiLSTM components did not improve test accuracy over the BERT baseline in this particular experiment.
 
+\*\*Accuracy comparison\*\*
 
 
-The BERT-CNN model achieved 100% precision for the Fake class, while BERT achieved a slightly higher recall for the Fake class than the other models.
 
+!\[Accuracy Comparison](outputs/figures/evaluation/07\_comparison\_accuracy.png)
 
 
-The results should be interpreted in the context of the dataset, experimental setup and test partition.
 
+\*\*Precision comparison\*\*
 
 
-Very high benchmark performance does not establish generalisation to independent datasets or contemporary news sources.
 
+!\[Precision Comparison](outputs/figures/evaluation/07\_comparison\_precision.png)
 
 
-\## 10. Prediction Workflow
 
+\*\*Recall comparison\*\*
 
 
-The classification workflow consists of the following stages:
 
+!\[Recall Comparison](outputs/figures/evaluation/07\_comparison\_recall.png)
 
 
-1\. The user enters a news headline and article body.
 
-2\. The application applies the implemented text-cleaning procedure.
+\*\*F1-score comparison\*\*
 
-3\. The headline and article body are combined into model text.
 
-4\. The saved BERT tokenizer converts the text into token IDs and attention masks.
 
-5\. The selected trained model processes the tokenised input.
+!\[F1 Comparison](outputs/figures/evaluation/07\_comparison\_f1.png)
 
-6\. The model generates logits for the Real and Fake classes.
 
-7\. Softmax converts the logits into probability scores.
 
-8\. The predicted class and associated probability scores are displayed.
+\### 8.2 Confusion matrices
 
 
 
-The application supports the three trained architectures.
+\*\*BERT\*\*
 
 
 
-\## 11. VeriNews Application
+!\[BERT Confusion Matrix](outputs/figures/evaluation/07\_bert\_test\_confusion\_matrix.png)
 
 
 
-\*\*VeriNews\*\* is the Streamlit-based demonstration application developed for this project.
+\*\*BERT-CNN\*\*
 
 
 
-It provides an interactive interface for classifying news articles using the saved model checkpoints.
+!\[BERT-CNN Confusion Matrix](outputs/figures/evaluation/07\_bert\_cnn\_test\_confusion\_matrix.png)
 
 
 
-\### Application Features
+\*\*BERT-CNN-BiLSTM\*\*
 
 
 
-\- Interactive news headline and article input.
+!\[BERT-CNN-BiLSTM Confusion Matrix](outputs/figures/evaluation/07\_bert\_cnn\_bilstm\_test\_confusion\_matrix.png)
+
+
+
+\### 8.3 Training visualisations
+
+
+
+Training and validation curves for the three architectures are available in:
+
+
+
+\- `outputs/figures/training/`
+
+\- `outputs/figures/eda/`
+
+
+
+These directories contain training curves, validation metrics, loss visualisations and exploratory data analysis figures.
+
+
+
+\## 9. VeriNews: Interactive Fake News Detection Application
+
+
+
+\*\*VeriNews\*\* is a Streamlit application developed to demonstrate the trained models.
+
+
+
+The application allows users to enter a news headline and article body and obtain a classification result.
+
+
+
+\### Application features
+
+
 
 \- Selection between BERT, BERT-CNN and BERT-CNN-BiLSTM.
 
-\- Local loading of trained model weights.
+\- News headline input.
 
-\- Automatic text preprocessing.
+\- News article text input.
 
-\- Real News and Fake News predictions.
+\- Real news or fake news prediction.
 
-\- Probability scores for both classes.
+\- Predicted class probabilities.
 
-\- Model confidence display.
+\- Confidence display.
 
-\- Token count and maximum sequence-length information.
+\- Token count information.
 
-\- Processing details for the submitted text.
+\- Processing and model diagnostics.
 
-\- CPU and CUDA inference support.
-
-\- Model file diagnostics.
+\- CPU and CUDA inference support, depending on the available environment.
 
 
 
-\### Model Loading
+The application uses the same text-cleaning approach implemented during the research preprocessing stage.
 
 
 
-The application loads the trained checkpoints from the local `models` directory.
+\*\*Important:\*\* VeriNews is a text classification demonstration system. It does not independently verify news stories against authoritative sources, establish factual truth or replace professional fact-checking.
 
 
 
-It does not substitute untrained model weights or perform model retraining during inference.
-
-
-
-\### Running VeriNews
-
-
-
-From the project root:
-
-
-
-```bash
-
-streamlit run app.py
-
-```
-
-
-
-The application will display a local URL through which the interface can be accessed.
-
-
-
-\## 12. Repository Structure
-
-
-
-The project is organised as follows:
+\## 10. Project Structure
 
 
 
 ```text
 
-fake\_news\_detection\_v2/
+Fake-News-Detection-BERT-CNN-BiLSTM/
 
 │
 
@@ -810,23 +538,13 @@ fake\_news\_detection\_v2/
 
 ├── README.md
 
+├── .gitignore
+
 │
 
 ├── data/
 
-│   ├── Fake.csv
-
-│   ├── True.csv
-
-│   ├── combined\_raw\_labeled.csv
-
-│   ├── cleaned\_all.csv
-
-│   ├── train.csv
-
-│   ├── validation.csv
-
-│   └── test.csv
+│   └── Dataset files (excluded from GitHub)
 
 │
 
@@ -834,41 +552,9 @@ fake\_news\_detection\_v2/
 
 │   ├── bert/
 
-│   │   ├── config.json
-
-│   │   ├── model.safetensors
-
-│   │   ├── tokenizer.json
-
-│   │   └── tokenizer\_config.json
-
-│   │
-
 │   ├── bert\_cnn/
 
-│   │   ├── architecture.json
-
-│   │   ├── model.safetensors
-
-│   │   ├── tokenizer.json
-
-│   │   ├── tokenizer\_config.json
-
-│   │   └── backbone\_config/
-
-│   │
-
 │   └── bert\_cnn\_bilstm/
-
-│       ├── architecture.json
-
-│       ├── model.safetensors
-
-│       ├── tokenizer.json
-
-│       ├── tokenizer\_config.json
-
-│       └── backbone\_config/
 
 │
 
@@ -890,115 +576,65 @@ fake\_news\_detection\_v2/
 
 │
 
-├── src/
+├── outputs/
 
-│   ├── preprocessing.py
+│   ├── figures/
 
-│   ├── bert\_cnn\_model.py
+│   │   ├── eda/
 
-│   └── bert\_cnn\_bilstm\_model.py
+│   │   ├── training/
+
+│   │   └── evaluation/
+
+│   │
+
+│   ├── reports/
+
+│   └── tables/
 
 │
 
-└── outputs/
+└── src/
 
-&#x20;   ├── figures/
+&#x20;   ├── bert\_cnn\_model.py
 
-&#x20;   │   ├── eda/
+&#x20;   ├── bert\_cnn\_bilstm\_model.py
 
-&#x20;   │   ├── training/
-
-&#x20;   │   └── evaluation/
-
-&#x20;   │
-
-&#x20;   ├── reports/
-
-&#x20;   │   ├── 01\_data\_loading\_report.json
-
-&#x20;   │   ├── 02\_eda\_report.json
-
-&#x20;   │   ├── 03\_preprocessing\_manifest.json
-
-&#x20;   │   ├── 04\_bert\_experiment.json
-
-&#x20;   │   ├── 05\_bert\_cnn\_experiment.json
-
-&#x20;   │   ├── 06\_bert\_cnn\_bilstm\_experiment.json
-
-&#x20;   │   └── 07\_final\_test\_report.json
-
-&#x20;   │
-
-&#x20;   └── tables/
+&#x20;   └── preprocessing.py
 
 ```
 
 
 
-\*Note: Large raw and processed datasets may be excluded from the public GitHub repository. The directory listing above documents the local research project.\*
+\## 11. Installation and Usage
 
 
 
-\## 13. Technologies and Libraries Used
-
-
-
-| Technology | Purpose |
-
-|---|---|
-
-| Python | Main programming language |
-
-| PyTorch | Deep learning implementation |
-
-| Hugging Face Transformers | BERT model and tokenizer |
-
-| BERT | Contextual language representation |
-
-| CNN | Local feature extraction |
-
-| BiLSTM | Bidirectional sequence modelling |
-
-| scikit-learn | Model evaluation and metrics |
-
-| pandas | Dataset preparation |
-
-| NumPy | Numerical operations |
-
-| Matplotlib | Data and training visualisations |
-
-| Streamlit | Interactive application |
-
-| safetensors | Model-weight storage |
-
-| Google Colab | GPU-based model training |
-
-
-
-\## 14. Installation and Setup
-
-
-
-\### Clone the repository
+\### 11.1 Clone the repository
 
 
 
 ```bash
 
-git clone https://github.com/Jubriltechguy/fake-news-detection.git
-
-cd fake-news-detection
+git clone https://github.com/Jubriltechguy/Fake-News-Detection-BERT-CNN-BiLSTM.git
 
 ```
 
 
 
-Replace the repository URL if the final GitHub repository uses another name.
+Navigate into the project directory:
 
 
 
-\### Create a virtual environment
+```bash
+
+cd Fake-News-Detection-BERT-CNN-BiLSTM
+
+```
+
+
+
+\### 11.2 Create a virtual environment
 
 
 
@@ -1010,19 +646,19 @@ python -m venv .venv
 
 
 
-Activate it on Windows PowerShell:
+Activate the environment on Windows:
 
 
 
 ```powershell
 
-.venv\\Scripts\\Activate.ps1
+.venv\\Scripts\\activate
 
 ```
 
 
 
-\### Install dependencies
+\### 11.3 Install dependencies
 
 
 
@@ -1034,37 +670,51 @@ pip install -r requirements\_streamlit.txt
 
 
 
-The application dependencies include:
+\### 11.4 Obtain the trained model weights
+
+
+
+The large trained `.safetensors` checkpoint files are excluded from this GitHub repository because of their size.
+
+
+
+The application requires the corresponding trained checkpoints to be placed in these directories:
 
 
 
 ```text
 
-streamlit>=1.40,<2
+models/
 
-transformers==5.18.0
+├── bert/
 
-torch>=2.2
+│   └── model.safetensors
 
-safetensors>=0.4
+│
+
+├── bert\_cnn/
+
+│   └── model.safetensors
+
+│
+
+└── bert\_cnn\_bilstm/
+
+&#x20;   └── model.safetensors
 
 ```
 
 
 
-Install a compatible PyTorch build for your CPU or CUDA environment if necessary.
+The checkpoints must match the corresponding model architectures and configuration files. Without them, the application cannot perform trained-model inference.
 
 
 
-\## 15. Running the Project
+\### 11.5 Run the Streamlit application
 
 
 
-\### Running the Streamlit application
-
-
-
-Ensure the trained model folders are available under `models/`, then execute:
+After obtaining and placing the required model checkpoints, run:
 
 
 
@@ -1076,121 +726,111 @@ streamlit run app.py
 
 
 
-\### Running the research notebooks
+The application will open in your browser.
 
 
 
-The notebooks can be opened in Jupyter Notebook or Google Colab.
+\## 12. Research Outputs and Reproducibility
 
 
 
-Recommended execution order:
+The repository contains the experimental notebooks and generated research outputs used in the project.
 
 
 
-1\. `01\_data\_loading\_colab.ipynb` – Dataset loading and initial inspection.
+The notebooks cover:
 
-2\. `02\_exploratory\_data\_analysis\_colab.ipynb` – Exploratory data analysis.
 
-3\. `03\_data\_preprocessing\_colab.ipynb` – Text cleaning and dataset preparation.
 
-4\. `04\_bert\_baseline\_colab\_v2.ipynb` – BERT baseline training.
+1\. Data loading.
 
-5\. `05\_bert\_cnn\_colab\_v2.ipynb` – BERT-CNN training.
+2\. Exploratory data analysis.
 
-6\. `06\_bert\_cnn\_bilstm\_colab\_v2.ipynb` – Hybrid model training.
+3\. Data preprocessing.
 
-7\. `07\_final\_model\_evaluation\_colab\_v2.ipynb` – Final model evaluation and comparison.
+4\. BERT baseline implementation.
 
+5\. BERT-CNN implementation.
 
+6\. BERT-CNN-BiLSTM implementation.
 
-The original training workflow uses Google Colab and Google Drive paths. These paths may need modification for local execution.
+7\. Final model evaluation.
 
 
 
-\## 16. Research Contributions and Significance
+The `outputs/reports/` directory contains experiment reports and preprocessing documentation in JSON format.
 
 
 
-This research project provides an implementation-based comparison of three BERT-centred deep learning architectures for fake news classification.
+The `outputs/tables/` directory contains training histories, validation results, test predictions, classification reports, confusion matrices and comparative evaluation tables.
 
 
 
-The main contributions include:
+The `outputs/figures/` directory contains the corresponding visualisations.
 
 
 
-\- Implementation of a pretrained BERT baseline for news classification.
+These materials support inspection of the experimental workflow and reported results.
 
-\- Development of a BERT-CNN architecture for contextual and local feature extraction.
 
-\- Implementation of a BERT-CNN-BiLSTM hybrid architecture.
 
-\- Comparative evaluation of the three models using a common prepared dataset.
+\## 13. Limitations
 
-\- Analysis of class-specific classification performance.
 
-\- Generation of training, validation and evaluation outputs.
 
-\- Development of VeriNews as an interactive demonstration application.
+Despite the high test performance, several limitations should be considered:
 
 
 
-The experimental findings also demonstrate that increased architectural complexity does not necessarily produce improved benchmark performance.
+\- The models were evaluated using the ISOT Fake News Dataset, and their performance may differ on news articles from other datasets or real-world sources.
 
+\- Dataset-specific patterns may influence classification performance.
 
+\- High test accuracy does not establish generalisation to unseen news publishers, topics or time periods.
 
-\## 17. Limitations and Future Improvements
+\- The system analyses textual content and does not independently verify claims against external evidence.
 
+\- The trained model checkpoint files are not included in the GitHub repository because of their large storage requirements.
 
 
-\### Limitations
 
+Further research could investigate cross-dataset evaluation, temporal generalisation, explainability methods and robustness against changes in writing style and news distribution.
 
 
-1\. \*\*Dataset dependence:\*\* The experiments use the ISOT Fake News Dataset. Generalisation to other independent datasets has not been established.
 
-2\. \*\*Potential dataset-specific patterns:\*\* Very high benchmark scores may partly reflect stylistic, topical or source-related regularities.
+\## 14. Technologies Used
 
-3\. \*\*No external validation:\*\* Independent cross-dataset evaluation has not been reported.
 
-4\. \*\*Binary classification:\*\* The models classify news into Real and Fake categories and do not represent intermediate or partially misleading information.
 
-5\. \*\*Text-only classification:\*\* Images, videos, audio and social-media propagation are not analysed.
+\- Python
 
-6\. \*\*Sequence truncation:\*\* The maximum input sequence length is 256 tokens, meaning information beyond the limit may be omitted.
+\- PyTorch
 
-7\. \*\*No independent fact verification:\*\* The application predicts learned textual patterns and does not retrieve evidence or verify claims against authoritative sources.
+\- Hugging Face Transformers
 
-8\. \*\*No user-facing explainability:\*\* LIME and SHAP explanations are not implemented in the reviewed application.
+\- BERT
 
+\- Convolutional Neural Networks
 
+\- Bidirectional LSTM
 
-\### Future Improvements
+\- Scikit-learn
 
+\- Pandas
 
+\- NumPy
 
-\- Evaluate models using independent fake news datasets.
+\- Matplotlib
 
-\- Conduct cross-dataset generalisation experiments.
+\- Streamlit
 
-\- Investigate source-related and publisher-related confounding.
+\- Safetensors
 
-\- Explore longer-context transformer architectures.
+\- Jupyter Notebook
 
-\- Evaluate inference speed and computational requirements.
 
-\- Investigate model calibration and uncertainty estimation.
 
-\- Integrate external evidence retrieval as a separate fact-checking component.
-
-\- Explore post-hoc explainability techniques such as LIME and SHAP.
-
-\- Improve robustness against evolving misinformation patterns.
-
-
-
-\## 18. Author
+\## 15. Author
 
 
 
@@ -1198,55 +838,39 @@ The experimental findings also demonstrate that increased architectural complexi
 
 
 
-MSc Computer Science
+Computer Science Researcher | Machine Learning and Deep Learning
 
 
 
-\*\*Research Interests:\*\* Machine Learning, Deep Learning, Natural Language Processing and Artificial Intelligence.
+GitHub: \[@Jubriltechguy](https://github.com/Jubriltechguy)
 
 
 
-\*\*GitHub:\*\* \[Jubriltechguy](https://github.com/Jubriltechguy)
+GitHub Repository: \[Fake News Detection Using BERT-CNN-BiLSTM](https://github.com/Jubriltechguy/Fake-News-Detection-BERT-CNN-BiLSTM)
 
 
 
-\## 19. References and Dataset Citation
+\## 16. Acknowledgement
 
 
 
-\### Dataset
+The study uses the ISOT Fake News Dataset for experimental investigation of fake news classification.
 
 
 
-Kaggle. (n.d.). \*Fake and real news dataset\* \[Data set].
+The project also builds on the pretrained BERT architecture and the open-source deep learning ecosystem provided by PyTorch and Hugging Face.
 
 
 
-https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset
+\## 17. Disclaimer
 
 
 
-\### Model and Framework References
+This project was developed for academic research, experimentation and educational demonstration.
 
 
 
-Devlin, J., Chang, M.-W., Lee, K., \& Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. \*Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies\*, 4171–4186. https://doi.org/10.18653/v1/N19-1423
-
-
-
-Hochreiter, S., \& Schmidhuber, J. (1997). Long short-term memory. \*Neural Computation, 9\*(8), 1735–1780. https://doi.org/10.1162/neco.1997.9.8.1735
-
-
-
-PyTorch. (n.d.). \*PyTorch documentation\*. https://pytorch.org/docs/
-
-
-
-Hugging Face. (n.d.). \*Transformers documentation\*. https://huggingface.co/docs/transformers
-
-
-
-Streamlit. (n.d.). \*Streamlit documentation\*. https://docs.streamlit.io/
+Predictions generated by the system should not be treated as definitive evidence that a news article is true or false. Users should consult reliable sources and independent fact-checking organisations when verifying information.
 
 
 
@@ -1254,9 +878,5 @@ Streamlit. (n.d.). \*Streamlit documentation\*. https://docs.streamlit.io/
 
 
 
-\### Disclaimer
-
-
-
-VeriNews is an academic research demonstration of machine-learning-based news-text classification. Its predictions should not be treated as definitive judgements about the truthfulness of news articles. Important claims should always be verified using reliable and independent sources.
+\*\*Developed by Alabi Ayodeji Jubril\*\*
 
